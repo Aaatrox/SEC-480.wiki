@@ -1,2 +1,2 @@
-# Tech Journal
-# Reflections
+## Tech Journal
+## Reflections
