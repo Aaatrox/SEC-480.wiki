@@ -111,3 +111,43 @@ Open up Powershell and the following commands:
 Create a new folder on the second Data Store named "vmware" to distinguish from OS ISOs<br />
 Upload the vCenter ISO to the new folder<br />
 Edit the settings of the **xubuntu-wan** VM and point the **CD/DVD Drive** to the vCenter ISO file and click connect<br />
+Open up the Xubuntu VM and open the **VMware VCSA** installation directory:
+```
+$ cd /media/<user>/VMware VCSA/vcsa-ui-installer/lin64/
+```
+Execute the installer:
+```
+$ ./installer
+```
+After the GUI opens, click the **Install** option<br />
+Use the default options until **Appliance deployment target**<br />
+Name the server "superXX.cyber.local" *("super10.cyber.local")*<br />
+Enter the root login and password for ESXi<br />
+In **Set up appliance VM**, name the VM "vCenter" and enter a strong password<br />
+In **Select deployment size**, change the size to **Tiny**<br />
+In **Select datastore**, select the second data store and enable **Thin Disk Mode**<br />
+In **Configure network settings**:
+* **Network:** 480-WAN
+* **FQDN:** vcenter.<name>.local *(vcenter.josh.local)*
+* **IP address:** 10.0.17.3
+* **Subnet mask or prefix length:** 24
+* **Default gateway:** 10.0.17.2
+* **DNS severs:** 10.0.17.4<br />
+*(All other options remain default)*<br />
+Review settings and click finish to install<br />
+In Stage 2 of the vCenter set up, under **Appliance configuration**, select either option for **Time synchronization mode**<br />
+If **Synchronize time with NTP servers** is selected, enter "pool.ntp.org" into **NTP servers**<br />
+In **SSO configuration**, enter "vsphere.local" for the name and give it a password<br />
+In **Configure CEIP**, select whether or not to join the CEIP *(if you're into that)*<br />
+Review the settings, click finish, and copy the address given
+
+### Application Configuration
+Enter the copied address into a browser and log in to the vSphere client<br />
+Reset any alarms to green<br />
+Right-click **vcenter.<name>.local** *(vcenter.josh.local)* in the left-hand panel and select **New Datacenter**<br />
+Name the Datacenter "480-<name>" *("480-josh")* and click OK<br />
+Right-click the newly created Datacenter and select **Add Host**<br />
+For the **Host name or IP address**, enter "superXX.cyber.local" *("super10.cyber.local")*<br />
+Use your root login and password for ESXi in **Connection settings**<br />
+Use the default options for the rest of the setup<br />
+Now all VMs should be visible from the hypervisor if done correctly
